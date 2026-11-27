@@ -20,6 +20,7 @@ Vite · React · TypeScript · Tailwind CSS · Recharts · Vercel Functions (`ap
 ```bash
 npm install
 npm run dev
+npm test   # lógica del recomendador y de las estadísticas
 ```
 
 Para la importación de Steam, define `STEAM_API_KEY` (https://steamcommunity.com/dev/apikey) en las variables de entorno de Vercel. Sin ella, la web funciona igual y el diálogo de Steam lo indica.

@@ -66,6 +66,8 @@ const es = {
   'dlg.add': 'Añadir',
   'dlg.cancel': 'Cancelar',
   'dlg.delete': 'Eliminar',
+  'dlg.close': 'Cerrar',
+  'lib.sort': 'Ordenar',
 
   'steam.title': 'Importar de Steam',
   'steam.body': 'Pega la URL de tu perfil, tu ID personalizada o tu SteamID64. El perfil y los detalles de juego tienen que ser públicos.',
@@ -204,6 +206,8 @@ const en: Record<Key, string> = {
   'dlg.add': 'Add',
   'dlg.cancel': 'Cancel',
   'dlg.delete': 'Delete',
+  'dlg.close': 'Close',
+  'lib.sort': 'Sort',
 
   'steam.title': 'Import from Steam',
   'steam.body': 'Paste your profile URL, custom ID or SteamID64. Your profile and game details must be public.',

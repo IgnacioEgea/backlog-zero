@@ -59,7 +59,7 @@ export function recommend(games: Game[], weekly: number, moods: Mood[], seed = 0
     // 2. Apetencia
     const matched = moods.filter((m) => g.tags.includes(m))
     if (moods.length) {
-      score += matched.length * 3 - (matched.length === 0 ? 2 : 0)
+      score += matched.length * 4 - (matched.length === 0 ? 3 : 0)
       if (matched.length) reasons.push({ key: 'play.r.mood', moods: matched })
     }
 

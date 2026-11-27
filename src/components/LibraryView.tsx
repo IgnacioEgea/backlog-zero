@@ -39,7 +39,7 @@ export function LibraryView({ lib, onAdd, onSteam, onEdit }: { lib: Library; onA
           <input className={cx(inputCls, 'pl-10')} placeholder={t('lib.search')} value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
         <div className="flex gap-2">
-          <select className={cx(inputCls, 'w-auto')} value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Orden">
+          <select className={cx(inputCls, 'w-auto')} value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={t('lib.sort')}>
             <option value="recent">{t('lib.sort.recent')}</option>
             <option value="remaining">{t('lib.sort.remaining')}</option>
             <option value="title">{t('lib.sort.title')}</option>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BarChart3, Dices, Library as LibIcon } from 'lucide-react'
 import { useLibrary } from './lib/store'
 import { useI18n } from './lib/i18n'
@@ -7,10 +7,11 @@ import { demoLibrary } from './data/demo'
 import { Onboarding } from './components/Onboarding'
 import { LibraryView } from './components/LibraryView'
 import { RecommenderView } from './components/RecommenderView'
-import { StatsView } from './components/StatsView'
 import { GameDialog } from './components/GameDialog'
 import { SteamDialog } from './components/SteamDialog'
 import { cx } from './components/ui'
+
+const StatsView = lazy(() => import('./components/StatsView').then((m) => ({ default: m.StatsView })))
 
 type Tab = 'play' | 'library' | 'stats'
 const tabFromHash = (): Tab => (['play', 'library', 'stats'].includes(location.hash.slice(1)) ? (location.hash.slice(1) as Tab) : 'play')
@@ -108,7 +109,9 @@ export default function App() {
               }}
             />
           ) : tab === 'stats' ? (
-            <StatsView lib={lib} />
+            <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-surface" />}>
+              <StatsView lib={lib} />
+            </Suspense>
           ) : (
             <RecommenderView lib={lib} />
           )}

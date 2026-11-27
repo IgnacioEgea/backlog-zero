@@ -81,6 +81,7 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
       document.body.style.overflow = ''
     }
   }, [open, onClose])
+  const { t } = useI18n()
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm p-0 sm:p-6" onMouseDown={onClose}>
@@ -93,7 +94,7 @@ export function Dialog({ open, onClose, title, children, wide }: { open: boolean
       >
         <div className="mb-5 flex items-center justify-between gap-4">
           <h2 className="font-display text-2xl font-bold">{title}</h2>
-          <button onClick={onClose} className="rounded-full p-2 text-muted hover:bg-surface-2 hover:text-ink cursor-pointer" aria-label="Cerrar">
+          <button onClick={onClose} className="rounded-full p-2 text-muted hover:bg-surface-2 hover:text-ink cursor-pointer" aria-label={t('dlg.close')}>
             <X size={18} />
           </button>
         </div>
