@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Game } from './types'
 
-const KEY = 'partida-pendiente:v1'
+const KEY = 'backlog-zero:v1'
 
 interface State {
   games: Game[]

@@ -304,7 +304,7 @@ const I18n = createContext<Ctx>(null!)
 
 function initialLang(): Lang {
   try {
-    const saved = localStorage.getItem('partida-pendiente:lang')
+    const saved = localStorage.getItem('backlog-zero:lang')
     if (saved === 'es' || saved === 'en') return saved
   } catch {
     /* sin almacenamiento */
@@ -317,7 +317,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang
     try {
-      localStorage.setItem('partida-pendiente:lang', lang)
+      localStorage.setItem('backlog-zero:lang', lang)
     } catch {
       /* sin almacenamiento */
     }

@@ -58,7 +58,7 @@ export default function App() {
               </svg>
             </span>
             <span className="text-left leading-tight">
-              <span className="block font-display text-lg font-bold">Partida Pendiente</span>
+              <span className="block font-display text-lg font-bold">Backlog Zero</span>
               <span className="hidden text-xs text-faint sm:block">{t('app.tagline')}</span>
             </span>
           </button>

@@ -1,4 +1,4 @@
-# Partida Pendiente
+# Backlog Zero
 
 **Qué jugar de tu backlog.** Le dices cuánto tiempo tienes esta semana y qué te apetece, y te propone 3 juegos de tu propia biblioteca explicando por qué. Incluye un panel que estima cuándo terminarías tu backlog al ritmo actual.
 
