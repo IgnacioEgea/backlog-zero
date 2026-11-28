@@ -4,6 +4,10 @@
 
 *What to play from your backlog: tell it how much time you have and what you're in the mood for, and it picks 3 games from your own library, explaining why.*
 
+**Demo:** https://backlog-zero-two.vercel.app
+
+![Backlog Zero en acción](docs/demo.gif)
+
 ## Funciones
 
 - **Biblioteca**: alta manual con autocompletado sobre un catálogo de ~150 juegos (duración de historia y completista, género y tipo de juego) o importación desde Steam. Estados: pendiente, jugando, terminado, abandonado.
