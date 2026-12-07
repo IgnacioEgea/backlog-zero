@@ -5,6 +5,7 @@ import { STATUSES, type Game, type Status } from '../lib/types'
 import { remainingHours } from '../lib/recommend'
 import { useI18n } from '../lib/i18n'
 import { Button, Chip, Cover, cx, inputCls, STATUS_COLOR, StatusDot } from './ui'
+import { track } from '../lib/track'
 
 type Sort = 'recent' | 'remaining' | 'title'
 
@@ -77,7 +78,10 @@ export function LibraryView({ lib, onAdd, onSteam, onEdit }: { lib: Library; onA
       ) : (
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {list.map((g) => (
-            <GameCard key={g.id} game={g} onEdit={() => onEdit(g)} onStatus={(s) => lib.updateGame(g.id, { status: s })} />
+            <GameCard key={g.id} game={g} onEdit={() => onEdit(g)} onStatus={(s) => {
+              lib.updateGame(g.id, { status: s })
+              track('status', s)
+            }} />
           ))}
         </ul>
       )}

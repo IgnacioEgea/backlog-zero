@@ -4,6 +4,7 @@ import type { Library } from '../lib/store'
 import { MOODS, type Mood } from '../lib/types'
 import { recommend, type Reason } from '../lib/recommend'
 import { useI18n } from '../lib/i18n'
+import { hoursBucket, track } from '../lib/track'
 import { Button, Chip, Cover, SectionHead, StatusDot } from './ui'
 
 export function RecommenderView({ lib }: { lib: Library }) {
@@ -36,6 +37,8 @@ export function RecommenderView({ lib }: { lib: Library }) {
             step={1}
             value={lib.weeklyHours}
             onChange={(e) => lib.setWeeklyHours(Number(e.target.value))}
+            onPointerUp={() => track('hours', hoursBucket(lib.weeklyHours))}
+            onKeyUp={() => track('hours', hoursBucket(lib.weeklyHours))}
             className="w-full"
             aria-label={t('play.hours')}
           />
@@ -51,7 +54,10 @@ export function RecommenderView({ lib }: { lib: Library }) {
           </div>
           <div className="flex flex-wrap gap-2">
             {MOODS.map((m) => (
-              <Chip key={m} active={moods.includes(m)} onClick={() => setMoods(moods.includes(m) ? moods.filter((x) => x !== m) : [...moods, m])}>
+              <Chip key={m} active={moods.includes(m)} onClick={() => {
+                  if (!moods.includes(m)) track('mood', m)
+                  setMoods(moods.includes(m) ? moods.filter((x) => x !== m) : [...moods, m])
+                }}>
                 {moods.includes(m) && <Check size={14} />}
                 {t(`mood.${m}`)}
               </Chip>
@@ -94,7 +100,10 @@ export function RecommenderView({ lib }: { lib: Library }) {
                         <Play size={14} /> {t('play.started')}
                       </span>
                     ) : (
-                      <Button size="sm" variant={i === 0 ? 'primary' : 'outline'} onClick={() => lib.updateGame(r.game.id, { status: 'jugando' })}>
+                      <Button size="sm" variant={i === 0 ? 'primary' : 'outline'} onClick={() => {
+                        lib.updateGame(r.game.id, { status: 'jugando' })
+                        track('playing')
+                      }}>
                         <Play size={14} /> {t('play.start')}
                       </Button>
                     )}
@@ -104,7 +113,12 @@ export function RecommenderView({ lib }: { lib: Library }) {
             ))}
           </ol>
           <div className="mt-8 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-            <Button onClick={() => setSeed((s) => s + 1)}>
+            <Button
+              onClick={() => {
+                setSeed((s) => s + 1)
+                track('reroll')
+              }}
+            >
               <Dices size={16} /> {t('play.reroll')}
             </Button>
             <p className="flex max-w-2xl gap-2 text-sm text-faint">
