@@ -14,6 +14,7 @@
 - **Recomendador**: puntuación transparente según tiempo restante frente a tu tiempo semanal, encaje con lo que te apetece (corto, historia, relajado, cooperativo, competitivo, reto), juegos ya empezados y antigüedad en la biblioteca. Evita repetir género.
 - **Estadísticas**: horas pendientes, "terminas tu backlog en X años", simulación por horas semanales, reparto por género, estado de la biblioteca y los juegos que más pesan.
 - Español e inglés. Sin cuentas: los datos se guardan en el navegador.
+- **Panel privado de métricas** (`/#admin`): sesiones, tiempo activo, tasa de interacción, embudo, funciones más usadas, origen, dispositivo, idioma y hora del día, con comparación frente al periodo anterior. Se puede ver con datos de ejemplo sin clave.
 
 ## Stack
 
@@ -28,6 +29,17 @@ npm test   # lógica del recomendador y de las estadísticas
 ```
 
 Para la importación de Steam, define `STEAM_API_KEY` (https://steamcommunity.com/dev/apikey) en las variables de entorno de Vercel. Sin ella, la web funciona igual y el diálogo de Steam lo indica.
+
+### Métricas de uso (opcional)
+
+Medición propia y anónima: sin cookies, sin IPs ni identificadores. El navegador envía eventos a `api/track.ts`, que solo suma contadores por día en Upstash Redis; `api/metrics.ts` los devuelve al panel `/#admin` con la clave `ADMIN_KEY`. Se respeta Do Not Track / Global Privacy Control, y el dueño puede excluir su navegador desde el panel. Las visitas generales se miden además con Vercel Web Analytics.
+
+Variables de entorno en Vercel:
+
+- `KV_REST_API_URL` y `KV_REST_API_TOKEN` (las crea la integración de Upstash Redis del Marketplace de Vercel)
+- `ADMIN_KEY`: clave larga y aleatoria para entrar al panel
+
+Sin ellas, la web funciona igual y no se mide nada.
 
 ## Notas sobre los datos
 

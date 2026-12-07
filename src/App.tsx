@@ -11,10 +11,14 @@ import { GameDialog } from './components/GameDialog'
 import { SteamDialog } from './components/SteamDialog'
 import { cx } from './components/ui'
 
-const StatsView = lazy(() => import('./components/StatsView').then((m) => ({ default: m.StatsView })))
+import { startSession, track } from './lib/track'
 
-type Tab = 'play' | 'library' | 'stats'
-const tabFromHash = (): Tab => (['play', 'library', 'stats'].includes(location.hash.slice(1)) ? (location.hash.slice(1) as Tab) : 'play')
+const StatsView = lazy(() => import('./components/StatsView').then((m) => ({ default: m.StatsView })))
+const AdminView = lazy(() => import('./components/AdminView').then((m) => ({ default: m.AdminView })))
+
+type Tab = 'play' | 'library' | 'stats' | 'admin'
+const tabFromHash = (): Tab => (['play', 'library', 'stats', 'admin'].includes(location.hash.slice(1)) ? (location.hash.slice(1) as Tab) : 'play')
+const TAB_FEATURE = { play: 'recommend', library: 'library', stats: 'stats' } as const
 
 export default function App() {
   const lib = useLibrary()
@@ -29,13 +33,21 @@ export default function App() {
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
+  useEffect(() => {
+    if (tab !== 'admin') startSession(lang)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const empty = lib.games.length === 0
+  useEffect(() => {
+    if (!empty && tab !== 'admin') track(TAB_FEATURE[tab])
+  }, [tab, empty])
+
   const go = (x: Tab) => {
     history.replaceState(null, '', `#${x}`)
     setTab(x)
     window.scrollTo({ top: 0 })
   }
 
-  const empty = lib.games.length === 0
   const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = [
     { id: 'play', label: t('nav.play'), icon: <Dices size={16} /> },
     { id: 'library', label: t('nav.library'), icon: <LibIcon size={16} /> },
@@ -63,7 +75,7 @@ export default function App() {
             </span>
           </button>
 
-          {!empty && (
+          {!empty && tab !== 'admin' && (
             <nav className="hidden items-center gap-1 rounded-2xl border border-line bg-surface p-1 md:flex">
               {tabs.map((x) => (
                 <button
@@ -81,7 +93,10 @@ export default function App() {
 
           <div className="flex rounded-xl border border-line p-0.5 text-xs font-semibold" role="group" aria-label="Idioma / Language">
             {(['es', 'en'] as const).map((l) => (
-              <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={cx('h-8 w-9 rounded-lg uppercase cursor-pointer', lang === l ? 'bg-surface-2 text-ink' : 'text-faint hover:text-ink')}>
+              <button key={l} onClick={() => {
+                  if (l !== lang) track('lang', l)
+                  setLang(l)
+                }} aria-pressed={lang === l} className={cx('h-8 w-9 rounded-lg uppercase cursor-pointer', lang === l ? 'bg-surface-2 text-ink' : 'text-faint hover:text-ink')}>
                 {l}
               </button>
             ))}
@@ -89,9 +104,14 @@ export default function App() {
         </header>
 
         <main className="flex-1 pb-28 pt-6 md:pb-16">
-          {empty ? (
+          {tab === 'admin' ? (
+            <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-surface" />}>
+              <AdminView />
+            </Suspense>
+          ) : empty ? (
             <Onboarding
               onDemo={() => {
+                track('demo')
                 lib.replaceAll(demoLibrary())
                 go('play')
               }}
@@ -129,7 +149,7 @@ export default function App() {
       </div>
 
       {/* Navegación inferior en móvil */}
-      {!empty && (
+      {!empty && tab !== 'admin' && (
         <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-line bg-bg/90 backdrop-blur md:hidden">
           {tabs.map((x) => (
             <button key={x.id} onClick={() => go(x.id)} className={cx('flex flex-col items-center gap-1 py-3 text-xs cursor-pointer', tab === x.id ? 'text-accent' : 'text-muted')}>
@@ -145,8 +165,11 @@ export default function App() {
         game={editing}
         onClose={() => setGameOpen(false)}
         onSave={(g) => {
-          if (editing) lib.updateGame(g.id, g)
-          else {
+          if (editing) {
+            lib.updateGame(g.id, g)
+            track('edit')
+          } else {
+            track('manual')
             lib.addGames([g])
             if (empty) go('library')
           }

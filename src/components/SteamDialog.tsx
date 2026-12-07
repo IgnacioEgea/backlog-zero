@@ -5,6 +5,7 @@ import { uid } from '../lib/store'
 import type { Game, Status } from '../lib/types'
 import { useI18n, type I18nKey } from '../lib/i18n'
 import { Button, Dialog, inputCls } from './ui'
+import { track } from '../lib/track'
 
 interface SteamGame {
   appid: number
@@ -35,6 +36,7 @@ export function SteamDialog({ open, onClose, onImport }: { open: boolean; onClos
         const known = ['not_configured', 'profile_not_found', 'private_profile']
         setMsg(t(`steam.err.${known.includes(data.error) ? data.error : 'generic'}` as I18nKey))
         setState('error')
+        track('steam_error')
         return
       }
       const now = new Date().toISOString()
@@ -57,6 +59,7 @@ export function SteamDialog({ open, onClose, onImport }: { open: boolean; onClos
         }
       })
       const added = onImport(games)
+      track('steam')
       setMsg(t('steam.done', { n: added, m: games.filter((g) => g.main != null).length }))
       setState('done')
     } catch {
